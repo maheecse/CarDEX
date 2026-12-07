@@ -3,52 +3,200 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CarDEX - Car Explorer</title>
+    <meta name="theme-color" content="#100d1b" />
+    <title>CarDEX — Automotive Explorer</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
     <nav class="navbar">
-      <h1 class="logo">Car<span>DEX</span></h1>
+      <a href="#" class="logo"
+        >Car<span>DEX</span><small> AUTOMOTIVE EXPLORER</small></a
+      >
 
       <div class="nav-buttons">
-        <button id="allButton" class="nav-button active">All Cars</button>
+        <button id="allButton" class="nav-button active">Explore Cars</button>
         <button id="favoritesButton" class="nav-button">
-          &#9829; Favorites (<span id="favoriteCount">0</span>)
+          ♥ Favorites <span id="favoriteCount">0</span>
         </button>
       </div>
     </nav>
+
     <main class="container">
-      <section class="intro">
-        <span class="hero-badge"> Browse Cars by Brand and Year </span>
-        <h2 id="pageTitle">WELCOME TO CARDEX BY MAHEECSE</h2>
-        <p>
-          Pick a brand and a year, search by name and save the cars you love.
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-badge">✦ YOUR AUTOMOTIVE DISCOVERY SPACE</span>
+          <h1>Explore Beyond<br /><span>the Ordinary.</span></h1>
+          <p>
+            Discover different car models, explore automotive brands, and build
+            your own collection of favorites.
+          </p>
+
+          <div class="hero-stats">
+            <div>
+              <strong>10+</strong>
+              <span>Car Brands</span>
+            </div>
+            <div>
+              <strong>11</strong>
+              <span>Model Years</span>
+            </div>
+            <div>
+              <strong>∞</strong>
+              <span>Possibilities</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image">
+            <div class="hero-image-overlay"></div>
+            <div class="hero-image-text">
+              <span>DISCOVER YOUR DRIVE</span>
+              <h3>Find Your<br />Perfect Machine.</h3>
+            </div>
+          </div>
+          <div class="floating-tag">CARDEX <span>01 / EXPLORE</span></div>
+        </div>
+      </section>
+
+      <!-- Main explorer -->
+      <section class="explorer">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">THE COLLECTION</span>
+            <h2 id="pageTitle">Explore Cars</h2>
+            <p>Find the machine that matches your style.</p>
+          </div>
+
+          <span class="live-indicator">● LIVE EXPLORER</span>
+        </div>
+
+        <!-- Search -->
+        <div class="search-panel glass">
+          <div class="search-box">
+            <span>⌕</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search your dream car..."
+            />
+          </div>
+
+          <button id="resetButton" class="reset-button">↻ Reset</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-panel glass">
+          <div class="filter-heading">
+            <span>REFINE YOUR SEARCH</span>
+            <span>FILTERS</span>
+          </div>
+
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label for="brandSelect">BRAND</label>
+              <select id="brandSelect">
+                <option value="Toyota">Toyota</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="yearSelect">MODEL YEAR</label>
+              <select id="yearSelect">
+                <option value="2025">2025</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="bodySelect">BODY TYPE</label>
+              <select id="bodySelect">
+                <option value="All">All Body Types</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="Coupe">Coupe</option>
+                <option value="Hatchback">Hatchback</option>
+                <option value="Pickup">Pickup</option>
+                <option value="Van">Van / Minivan</option>
+                <option value="Convertible">Convertible</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortSelect">SORT BY</label>
+              <select id="sortSelect">
+                <option value="az">Name: A to Z</option>
+                <option value="za">Name: Z to A</option>
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results toolbar -->
+        <div class="results-toolbar">
+          <div>
+            <p id="resultCount">Discovering cars...</p>
+            <span>Explore your automotive collection</span>
+          </div>
+
+          <div class="view-buttons">
+            <button
+              id="gridButton"
+              class="view-button active"
+              title="Grid View"
+            >
+              ▦
+            </button>
+            <button id="listButton" class="view-button" title="List View">
+              ☷
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <p id="loadingMessage" class="message hidden">
+          <span class="loader"></span>
+          Discovering your cars...
         </p>
+
+        <p id="errorMessage" class="message error hidden"></p>
+        <p id="emptyMessage" class="message hidden">No cars found.</p>
+
+        <!-- Cars -->
+        <div id="carGrid" class="car-grid"></div>
       </section>
-      <section class="controls">
-        <select id="brandSelect"></select>
-        <select id="yearSelect"></select>
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search cars by name..."
-        />
-      </section>
-      <p id="resultCount" class="result-count"></p>
-      <p id="loadingMessage" class="message hidden">Loading cars...</p>
-      <p id="errorMessage" class="message error hidden"></p>
-      <p id="emptyMessage" class="message hidden">No cars found.</p>
-      <div id="carGrid" class="car-grid"></div>
     </main>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+
+      <div class="modal-content glass">
+        <button id="closeModal" class="close-modal">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
     <footer class="footer">
-      <p>CarDEX - Data from NHTSA vPIC API (vpic.nhtsa.dot.gov)</p>
+      <div class="footer-logo">Car<span>DEX</span></div>
+      <p>Discover. Explore. Collect.</p>
+      <small>Vehicle data powered by NHTSA vPIC API.</small>
+      <small class="copyright">© 2026 CarDEX by Maheecse</small>
     </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
